@@ -4,7 +4,7 @@ from core.database import get_db
 from schemas.chat import ChatRequest, ChatResponse
 from services import chat_service
 
-router = APIRouter(prefix="/chat", tags=["chat"])
+router = APIRouter(prefix="/api/v1/chat", tags=["chat"])
 
 @router.post("", response_model=ChatResponse)
 def chat(body: ChatRequest, db: Session = Depends(get_db)):
