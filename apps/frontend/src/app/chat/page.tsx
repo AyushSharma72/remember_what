@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { sendChatMessage } from "@/lib/api";
+
 type Message = { role: "user" | "assistant"; content: string };
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]); // array of message
@@ -19,21 +20,17 @@ export default function ChatPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: value }),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      const data = await res.json();
+      const data = await sendChatMessage(value);
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: data.reply },
       ]);
-    } catch {
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Something went wrong.";
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "Something went wrong." },
+        { role: "assistant", content: message },
       ]);
     } finally {
       setLoading(false);
