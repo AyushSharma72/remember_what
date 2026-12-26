@@ -13,8 +13,7 @@ CREATE TABLE items (
   id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id           UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   kind              TEXT NOT NULL CHECK (kind IN ('text', 'image', 'pdf')),
-  status            TEXT NOT NULL DEFAULT 'pending'
-                    CHECK (status IN ('pending', 'processing', 'ready', 'failed')),
+  status            TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'processing', 'ready', 'failed')),
   error             TEXT,  -- reason if status = 'failed'
   s3_key            TEXT,  -- null for plain text notes
   original_filename TEXT,

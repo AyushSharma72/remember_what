@@ -9,6 +9,7 @@ ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 class Settings(BaseSettings):
+    embedding_dim: int = 1536 
     database_url: str
     test_user_id: UUID
     google_api_key: str = ""

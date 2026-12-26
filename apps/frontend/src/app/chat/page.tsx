@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { sendChatMessage } from "@/lib/api";
 
@@ -28,10 +27,7 @@ export default function ChatPage() {
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Something went wrong.";
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: message },
-      ]);
+      setMessages((prev) => [...prev, { role: "assistant", content: message }]);
     } finally {
       setLoading(false);
     }
